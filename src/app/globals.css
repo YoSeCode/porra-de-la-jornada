@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.625rem;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: #0f1117;
+    color: white;
+  }
+
+  /* Scrollbar personalizado */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2d3148;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3d4168;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-surface-card border border-surface-border rounded-lg;
+  }
+  .card-hover {
+    @apply card transition-colors hover:border-brand-500/40 hover:bg-surface-hover;
+  }
+  .badge-active {
+    @apply bg-pitch-500/20 text-pitch-400 border border-pitch-500/30;
+  }
+  .badge-eliminated {
+    @apply bg-red-500/20 text-red-400 border border-red-500/30;
+  }
+  .badge-pending {
+    @apply bg-yellow-500/20 text-yellow-400 border border-yellow-500/30;
+  }
+  .section-title {
+    @apply text-lg font-semibold text-white;
+  }
+  .text-muted {
+    @apply text-gray-400;
+  }
+}
